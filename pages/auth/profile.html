@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي | متجر سلطانة الفنون</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="../../site.webmanifest">
+    <meta name="theme-color" content="#d4af37">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --light-gold: #FFD700;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #2C2416;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(212, 175, 55, 0.3);
+            --shadow-gold: rgba(212, 175, 55, 0.2);
+            --gradient-gold: linear-gradient(135deg, #D4AF37, #FFD700);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Amiri', serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark-gray);
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(184, 134, 11, 0.05) 0%, transparent 50%);
+            animation: backgroundFloat 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .profile-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .profile-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .profile-container:hover::before {
+            left: 100%;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: var(--white);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .profile-avatar:hover::before {
+            left: 100%;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: bold;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-email {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-gold);
+            border-color: var(--primary-gold);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .profile-info {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--glass-border);
+        }
+
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-content {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 1rem 2rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 15px;
+            background: var(--white);
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--shadow-gold);
+        }
+
+        .action-btn.primary {
+            background: var(--gradient-gold);
+            color: var(--white);
+            border-color: var(--primary-gold);
+        }
+
+        .action-btn.danger {
+            background: var(--danger-color);
+            color: var(--white);
+            border-color: var(--danger-color);
+        }
+
+        .action-btn.warning {
+            background: var(--warning-color);
+            color: var(--white);
+            border-color: var(--warning-color);
+        }
+
+        .back-home {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+        }
+
+        .back-home:hover {
+            background: var(--primary-gold);
+            color: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px var(--shadow-gold);
+        }
+
+        .edit-mode {
+            display: none;
+        }
+
+        .edit-mode.active {
+            display: block;
+        }
+
+        .edit-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .edit-input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 15px var(--shadow-gold);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-container {
+                padding: 1.5rem;
+            }
+            
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            
+            .profile-name {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../../index.html" class="back-home" title="العودة للصفحة الرئيسية">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-name" id="profileName">اسم المستخدم</div>
+            <div class="profile-email" id="profileEmail">user@example.com</div>
+        </div>
+
+        <div class="profile-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="ordersCount">0</div>
+                <div class="stat-label">الطلبات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="favoritesCount">0</div>
+                <div class="stat-label">المفضلة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="reviewsCount">0</div>
+                <div class="stat-label">التقييمات</div>
+            </div>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-section">
+                <div class="info-title">
+                    <i class="fas fa-user"></i>
+                    المعلومات الشخصية
+                </div>
+                <div class="info-content" id="personalInfo">
+                    <div class="view-mode">
+                        <div><strong>الاسم الأول:</strong> <span id="firstName">—</span></div>
+                        <div><strong>اسم العائلة:</strong> <span id="lastName">—</span></div>
+                        <div><strong>البريد الإلكتروني:</strong> <span id="email">—</span></div>
+                        <div><strong>رقم الهاتف:</strong> <span id="phone">—</span></div>
+                        <div><strong>المدينة:</strong> <span id="city">—</span></div>
+                        <div><strong>سنة الميلاد:</strong> <span id="birthYear">—</span></div>
+                    </div>
+                    <div class="edit-mode">
+                        <div style="margin-bottom: 1rem;">
+                            <label>الاسم الأول:</label>
+                            <input type="text" class="edit-input" id="editFirstName" placeholder="الاسم الأول">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label>اسم العائلة:</label>
+                            <input type="text" class="edit-input" id="editLastName" placeholder="اسم العائلة">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label>رقم الهاتف:</label>
+                            <input type="tel" class="edit-input" id="editPhone" placeholder="رقم الهاتف">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label>المدينة:</label>
+                            <input type="text" class="edit-input" id="editCity" placeholder="المدينة">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <i class="fas fa-cog"></i>
+                    إعدادات الحساب
+                </div>
+                <div class="info-content">
+                    <div><strong>تاريخ التسجيل:</strong> <span id="joinDate">—</span></div>
+                    <div><strong>آخر تسجيل دخول:</strong> <span id="lastLogin">—</span></div>
+                    <div><strong>حالة الحساب:</strong> <span style="color: var(--success-color);">نشط</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <button class="action-btn primary" onclick="toggleEditMode()" id="editBtn">
+                <i class="fas fa-edit"></i> تعديل الملف الشخصي
+            </button>
+            <button class="action-btn warning" onclick="changePassword()">
+                <i class="fas fa-key"></i> تغيير كلمة المرور
+            </button>
+            <button class="action-btn" onclick="viewOrders()">
+                <i class="fas fa-shopping-bag"></i> عرض الطلبات
+            </button>
+            <button class="action-btn danger" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let isEditMode = false;
+        let userData = {};
+
+        // Load user data
+        function loadUserData() {
+            try {
+                const user = localStorage.getItem('user');
+                if (!user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                userData = JSON.parse(user);
+                
+                // Update profile display
+                document.getElementById('profileName').textContent = userData.firstName || userData.username || 'مستخدم';
+                document.getElementById('profileEmail').textContent = userData.email || userData.username || 'user@example.com';
+                
+                // Update personal info
+                document.getElementById('firstName').textContent = userData.firstName || '—';
+                document.getElementById('lastName').textContent = userData.lastName || '—';
+                document.getElementById('email').textContent = userData.email || '—';
+                document.getElementById('phone').textContent = userData.phone || '—';
+                document.getElementById('city').textContent = userData.city || '—';
+                document.getElementById('birthYear').textContent = userData.birthYear || '—';
+                
+                // Update edit inputs
+                document.getElementById('editFirstName').value = userData.firstName || '';
+                document.getElementById('editLastName').value = userData.lastName || '';
+                document.getElementById('editPhone').value = userData.phone || '';
+                document.getElementById('editCity').value = userData.city || '';
+                
+                // Set join date
+                const joinDate = new Date();
+                document.getElementById('joinDate').textContent = joinDate.toLocaleDateString('ar-SA');
+                document.getElementById('lastLogin').textContent = new Date().toLocaleDateString('ar-SA') + ' ' + new Date().toLocaleTimeString('ar-SA');
+                
+                // Load mock stats
+                loadMockStats();
+                
+            } catch (e) {
+                console.error('Error loading user data:', e);
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Load mock statistics
+        function loadMockStats() {
+            document.getElementById('ordersCount').textContent = Math.floor(Math.random() * 10) + 1;
+            document.getElementById('favoritesCount').textContent = Math.floor(Math.random() * 20) + 5;
+            document.getElementById('reviewsCount').textContent = Math.floor(Math.random() * 15) + 2;
+        }
+
+        // Toggle edit mode
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editBtn = document.getElementById('editBtn');
+            const viewMode = document.querySelector('.view-mode');
+            const editMode = document.querySelector('.edit-mode');
+            
+            if (isEditMode) {
+                editBtn.innerHTML = '<i class="fas fa-save"></i> حفظ التغييرات';
+                editBtn.classList.add('success');
+                viewMode.style.display = 'none';
+                editMode.classList.add('active');
+            } else {
+                // Save changes
+                saveChanges();
+                editBtn.innerHTML = '<i class="fas fa-edit"></i> تعديل الملف الشخصي';
+                editBtn.classList.remove('success');
+                viewMode.style.display = 'block';
+                editMode.classList.remove('active');
+            }
+        }
+
+        // Save changes
+        function saveChanges() {
+            const updatedData = {
+                ...userData,
+                firstName: document.getElementById('editFirstName').value,
+                lastName: document.getElementById('editLastName').value,
+                phone: document.getElementById('editPhone').value,
+                city: document.getElementById('editCity').value
+            };
+            
+            // Update localStorage
+            localStorage.setItem('user', JSON.stringify(updatedData));
+            userData = updatedData;
+            
+            // Update display
+            loadUserData();
+            
+            // Show success message
+            showNotification('تم حفظ التغييرات بنجاح!', 'success');
+        }
+
+        // Change password
+        function changePassword() {
+            const currentPassword = prompt('أدخل كلمة المرور الحالية:');
+            if (!currentPassword) return;
+            
+            const newPassword = prompt('أدخل كلمة المرور الجديدة:');
+            if (!newPassword) return;
+            
+            const confirmPassword = prompt('أكد كلمة المرور الجديدة:');
+            if (newPassword !== confirmPassword) {
+                alert('كلمات المرور غير متطابقة');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                alert('كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+                return;
+            }
+            
+            // In a real app, you would send this to the server
+            alert('تم تغيير كلمة المرور بنجاح!');
+        }
+
+        // View orders
+        function viewOrders() {
+            alert('سيتم عرض صفحة الطلبات هنا');
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                try {
+                    localStorage.removeItem('user');
+                } catch (e) {
+                    console.error('Error during logout:', e);
+                }
+                window.location.href = '../../index.html';
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success-color)' : 'var(--primary-gold)'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideInRight 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Add CSS for notification animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize profile
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+        });
+    </script>
+</body>
+</html>

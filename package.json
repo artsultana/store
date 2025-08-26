@@ -1,0 +1,32 @@
+{
+  "name": "art-sultana-website",
+  "version": "1.0.0",
+  "description": "موقع سلطانة الفنون والديكورات الفاخرة",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Static site - no build required'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "art",
+    "decorations",
+    "luxury",
+    "arabic",
+    "rtl",
+    "responsive"
+  ],
+  "author": "Art Sultana Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/art-sultana-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/art-sultana-website/issues"
+  },
+  "homepage": "https://example.com",
+  "devDependencies": {},
+  "dependencies": {}
+}

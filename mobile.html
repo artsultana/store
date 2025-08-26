@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>إعادة توجيه إلى نسخة الجوال</title>
+    <script>
+        (function routeByDevice() {
+            var isWide = Math.min(screen.width || 0, window.innerWidth || 0) > 768;
+            if (isWide) {
+                location.replace('index.html?v=desktop');
+            } else {
+                location.replace('index.html?v=mobile');
+            }
+        })();
+    </script>
+</head>
+<body>
+	<p>يتم تحويلك إلى نسخة الجوال بدون أنيميشن...</p>
+</body>
+</html>

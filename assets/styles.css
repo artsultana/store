@@ -1,0 +1,399 @@
+.search-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-gold);
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+.search-box {
+    width: 100%;
+    padding: 1rem 3rem 1rem 1rem !important;
+    border-radius: 30px;
+    background: var(--white-glass);
+    border: 2px solid var(--primary-gold);
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.search-box:focus {
+    outline: none;
+    box-shadow: 0 0 15px var(--shadow-gold);
+    border-color: var(--primary-gold);
+}
+
+/* Comments Section Styles */
+.comments-section {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--white-glass);
+    border-radius: 20px;
+    border: 2px solid var(--primary-gold);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.comments-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding-right: 0.5rem;
+}
+
+.comment-item {
+    background: var(--gold-glass);
+    padding: 1rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    animation: fadeInScale 0.3s ease-out forwards;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.comment-author {
+    font-weight: bold;
+    color: var(--primary-gold);
+}
+
+.comment-date {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+}
+
+.comment-rating {
+    color: var(--primary-gold);
+    margin-bottom: 0.5rem;
+}
+
+.comment-text {
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+.add-comment {
+    margin-top: 1rem;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 2px solid var(--primary-gold);
+    border-radius: 15px;
+    background: var(--white-glass);
+    color: var(--text-dark);
+    resize: vertical;
+    font-family: inherit;
+}
+
+.rating-input {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.stars {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.stars i {
+    color: var(--primary-gold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stars i:hover,
+.stars i.fas {
+    transform: scale(1.2);
+}
+
+.submit-comment {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    margin-top: 1rem;
+}
+
+.submit-comment:hover {
+    transform: translateY(-2px);
+}
+
+.comment-btn {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+/* Admin Panel Styles */
+.admin-panel {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.admin-header {
+    background: var(--white-glass);
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    border: 3px solid var(--primary-gold);
+    text-align: center;
+}
+
+.admin-header h1 {
+    color: var(--primary-gold);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    font-family: 'Amiri', serif;
+}
+
+.admin-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--primary-gold);
+    background: var(--gold-glass);
+    color: var(--text-dark);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: var(--primary-gold);
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    background: var(--white-glass);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 3px solid var(--primary-gold);
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.admin-controls {
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.admin-item {
+    background: var(--gold-glass);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid var(--primary-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 20px;
+    border: 2px solid var(--primary-gold);
+}
+
+.stat-card i {
+    font-size: 3rem;
+    color: var(--primary-gold);
+    margin-bottom: 1rem;
+}
+
+.stat-card h3 {
+    color: var(--primary-gold);
+    margin-bottom: 1rem;
+    font-family: 'Amiri', serif;
+}
+
+.stat-card p {
+    font-size: 2rem;
+    color: var(--text-dark);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Comment System Styles */
+.comment-section {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--white-glass);
+    border-radius: 15px;
+    border: 2px solid var(--primary-gold);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.comment-form {
+    margin-top: 1rem;
+}
+
+.comment-input-group {
+    margin-bottom: 1rem;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--primary-gold);
+    border-radius: 10px;
+    background: var(--gold-glass);
+    margin-bottom: 0.5rem;
+}
+
+.comment-name {
+    width: 100%;
+    max-width: 300px;
+}
+
+.comment-list {
+    margin-top: 1rem;
+}
+
+.comment-item {
+    background: var(--gold-glass);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--primary-gold);
+    margin-bottom: 1rem;
+}
+
+.comment-author {
+    font-weight: bold;
+    color: var(--primary-gold);
+}
+
+.comment-date {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+}
+
+.comment-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Scrollbar Styling */
+.comments-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.comments-list::-webkit-scrollbar-track {
+    background: var(--white-glass);
+    border-radius: 10px;
+}
+
+.comments-list::-webkit-scrollbar-thumb {
+    background: var(--primary-gold);
+    border-radius: 10px;
+}
+
+.product-availability {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+.available {
+    background: rgba(76, 175, 80, 0.2);
+    border: 2px solid #4CAF50;
+    color: #4CAF50;
+}
+
+.not-available {
+    background: rgba(244, 67, 54, 0.2);
+    border: 2px solid #F44336;
+    color: #F44336;
+}
+
+.limited {
+    background: rgba(255, 152, 0, 0.2);
+    border: 2px solid #FF9800;
+    color: #FF9800;
+}
+
+.product-card {
+    position: relative;
+}
+
+/* Animation for availability indicator */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.product-availability {
+    animation: fadeInScale 0.3s ease-out forwards;
+}

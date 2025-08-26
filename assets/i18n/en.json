@@ -1,0 +1,48 @@
+{
+  "brand": { "name": "Sultana Arts & Luxury Decor" },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart",
+    "login": "Login",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+  "hero": {
+    "title": "Sultana Arts & Luxury Decor",
+    "subtitle": "Discover a world of beauty and elegance with our curated selection of art and premium decor.",
+    "cta": "Explore Collection"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "totalLabel": "Total:",
+    "clear": "Clear Cart",
+    "checkout": "Checkout"
+  },
+  "categories": {
+    "all": "All Products",
+    "paintings": "Paintings",
+    "sculptures": "Sculptures",
+    "vases": "Vases",
+    "decorations": "Decor"
+  },
+  "search": {
+    "placeholder": "🔍 Search for a special art piece..."
+  },
+  "login": {
+    "title": "Login",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Login",
+    "registerPrompt": "Don't have an account?",
+    "registerLink": "Create account"
+  },
+  "register": {
+    "title": "Create Account",
+    "submit": "Sign up",
+    "loginLink": "Have an account? Sign in"
+  }
+}
